@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoH 服务器获取工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DoH 服务器获取</h1>
+            <p class="subtitle">DNS over HTTPS 服务器列表生成器</p>
+        </header>
+
+        <main>
+            <section class="source-section">
+                <h2>数据来源</h2>
+                <div class="source-list">
+                    <div class="source-item">
+                        <label class="source-checkbox">
+                            <input type="checkbox" id="sourceCurlWiki" checked>
+                            <span class="checkmark"></span>
+                        </label>
+                        <div class="source-info">
+                            <span class="source-name">curl/curl Wiki</span>
+                            <span class="source-url">github.com/curl/curl/wiki/DNS-over-HTTPS</span>
+                        </div>
+                    </div>
+                    <div class="source-item">
+                        <label class="source-checkbox">
+                            <input type="checkbox" id="sourceDoHNet" checked>
+                            <span class="checkmark"></span>
+                        </label>
+                        <div class="source-info">
+                            <span class="source-name">DoH 公共服务</span>
+                            <span class="source-url">doh.cmliussss.net</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="custom-section">
+                <h2>自定义网址</h2>
+                <div class="custom-input-group">
+                    <input type="text" id="customUrlInput" class="custom-input" placeholder="输入包含DoH列表的网页地址...">
+                    <button id="addCustomUrlBtn" class="add-btn">添加</button>
+                </div>
+                <div id="customUrlList" class="custom-url-list"></div>
+            </section>
+
+            <section class="action-section">
+                <button id="fetchBtn" class="fetch-btn">
+                    <span class="btn-text">一键获取</span>
+                    <span class="btn-loading" style="display: none;">获取中...</span>
+                </button>
+            </section>
+
+            <section class="stats-section" id="statsSection" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalCount">0</span>
+                        <span class="stat-label">服务器总数</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="uniqueCount">0</span>
+                        <span class="stat-label">去重后</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <div class="section-header">
+                    <h2>预览</h2>
+                    <div class="format-tabs">
+                        <button class="format-tab active" data-format="plain">纯文本</button>
+                        <button class="format-tab" data-format="json">JSON</button>
+                        <button class="format-tab" data-format="yaml">YAML</button>
+                    </div>
+                </div>
+                <div class="preview-container">
+                    <pre id="previewContent"></pre>
+                </div>
+            </section>
+
+            <section class="download-section" id="downloadSection" style="display: none;">
+                <h2>下载</h2>
+                <div class="download-grid">
+                    <button class="download-btn" data-format="txt">
+                        <span class="download-icon">↓</span>
+                        <span>下载 TXT</span>
+                    </button>
+                    <button class="download-btn" data-format="json">
+                        <span class="download-icon">↓</span>
+                        <span>下载 JSON</span>
+                    </button>
+                    <button class="download-btn" data-format="yaml">
+                        <span class="download-icon">↓</span>
+                        <span>下载 YAML</span>
+                    </button>
+                    <button class="download-btn" data-format="csv">
+                        <span class="download-icon">↓</span>
+                        <span>下载 CSV</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <a href="https://github.com/wintopic/DoH_Test_Site" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <svg class="github-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                <span>github.com/wintopic/DoH_Test_Site</span>
+            </a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
