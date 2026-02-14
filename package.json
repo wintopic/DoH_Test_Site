@@ -1,5 +1,8 @@
 {
-  "name": "doh-site",
+  "name": "doh-test-site",
   "version": "1.0.0",
+  "description": "DoH Server Fetcher - DNS over HTTPS 服务器列表生成器",
+  "author": "wintopic",
+  "license": "MIT",
   "private": true
 }
